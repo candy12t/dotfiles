@@ -10,8 +10,8 @@
     envsubst
     gnupg
     javaPackages.compiler.openjdk25
-    k6
-    plantuml
+    # k6
+    # plantuml
     python314
     ssm-session-manager-plugin
     terraform-landscape
