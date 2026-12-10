@@ -28,6 +28,7 @@
 
     # nixpkgs 未提供のパッケージ（ローカル derivation）
     (pkgs.callPackage ../pkgs/mo.nix { })
+    (pkgs.callPackage ../pkgs/xidgen { })
 
     # font
     hackgen-nf-font
