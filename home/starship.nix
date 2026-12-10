@@ -26,6 +26,13 @@
         ];
         style = "bold blue";
       };
+      directory = {
+        truncation_length = 1;
+        fish_style_pwd_dir_length = 1;
+        # fish 形式の省略部分は truncate_to_repo を無視してホーム起点で算出され、Git ルートでも before_root_path に ~/ が入るため除外する
+        repo_root_style = "bold cyan";
+        repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) ";
+      };
 
       # env_var.STATUSLINE_* は claude-statusline ラッパー（home/claude.nix）が設定する。Claude Code が子プロセスに CLAUDE_EFFORT を渡すため CLAUDE_ 接頭辞は避ける
       profiles.claude-code = lib.concatStrings [
