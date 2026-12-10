@@ -7,6 +7,9 @@ return {
     opts = {
       options = {
         theme = "tokyonight",
+        disabled_filetypes = {
+          winbar = { "neo-tree" },
+        },
       },
       sections = {
         lualine_a = { "mode" },
@@ -20,6 +23,24 @@ return {
         },
         lualine_y = { "progress" },
         lualine_z = { "location" },
+      },
+      winbar = {
+        lualine_c = {
+          { "filename", path = 3, shorting_target = 0, separator = "›" },
+          {
+            function()
+              return require("lspsaga.symbol.winbar").get_bar() or ""
+            end,
+            cond = function()
+              return package.loaded["lspsaga"] ~= nil
+            end,
+          },
+        },
+      },
+      inactive_winbar = {
+        lualine_c = {
+          { "filename", path = 3, shorting_target = 0 },
+        },
       },
       extensions = { "fzf", "lazy", "mason", "neo-tree" },
     },

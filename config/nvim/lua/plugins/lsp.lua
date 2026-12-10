@@ -53,7 +53,12 @@ return {
     event = {
       "LspAttach",
     },
-    opts = {},
+    opts = {
+      symbol_in_winbar = {
+        enable = false,
+        show_file = false,
+      },
+    },
     init = function()
       local keymap_opts = { noremap = true, silent = true }
       vim.keymap.set("n", "gd", ":Lspsaga goto_definition<CR>", keymap_opts)
