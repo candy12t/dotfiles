@@ -1,4 +1,5 @@
 return {
+  filetypes = { "go", "gomod", "gowork" },
   settings = {
     gopls = {
       gofumpt = true,
