@@ -3,7 +3,7 @@
   _module.args.tokyonightSrc = pkgs.fetchFromGitHub {
     owner = "folke";
     repo = "tokyonight.nvim";
-    rev = "cdc07ac78467a233fd62c493de29a17e0cf2b2b6";
-    sha256 = "sha256-a9iRWue7DB7s/wNdxqqB51Jya5P9X6sDftqhdmKggU0=";
+    rev = "590951094a8f0b422b17c45788500fd719de86aa";
+    sha256 = "sha256-3ElLJIfDoV+/OwG+d/KGFOEiY2AfPm5X/7Rm3TwadUM=";
   };
 }
