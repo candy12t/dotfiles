@@ -1,11 +1,4 @@
-return {
-  "folke/tokyonight.nvim",
-  lazy = false,
-  priority = 1000,
-  opts = {
-    style = "moon",
-  },
-  init = function()
-    vim.cmd([[colorscheme tokyonight]])
-  end,
-}
+require("tokyonight").setup({
+  style = "moon",
+})
+vim.cmd([[colorscheme tokyonight]])
