@@ -47,13 +47,13 @@
             inherit (hostConfig) username homeDir;
           };
           modules = [
-            ./darwin
-            ./profiles/${hostConfig.profile}
+            ./nix/darwin
+            ./nix/hosts/${hostName}
           ];
         };
     in
     {
-      darwinConfigurations = builtins.mapAttrs mkDarwinSystem (import ./hosts);
+      darwinConfigurations = builtins.mapAttrs mkDarwinSystem (import ./nix/hosts);
 
       checks.aarch64-darwin = builtins.mapAttrs (_: c: c.system) self.darwinConfigurations;
     };

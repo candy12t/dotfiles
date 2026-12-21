@@ -4,7 +4,7 @@ Home Manager module that applies [tokyonight](https://github.com/folke/tokyonigh
 
 ## Usage
 
-Set the style once in `home/theme.nix`:
+Set the style once in `nix/home/theme.nix`:
 
 ```nix
 {
@@ -64,7 +64,7 @@ The include comes first in `programs.git.includes`, so later includes such as `~
 
 ### iterm2
 
-Home Manager has no iTerm2 module, so this target sets nothing. `home/iterm2.nix` reads `tokyonight.iterm2.colorsFile` and merges it into the Dynamic Profile while `tokyonight.iterm2.enable` is true.
+Home Manager has no iTerm2 module, so this target sets nothing. `nix/home/iterm2.nix` reads `tokyonight.iterm2.colorsFile` and merges it into the Dynamic Profile while `tokyonight.iterm2.enable` is true.
 
 ### neovim
 
@@ -80,7 +80,7 @@ This target needs `programs.neovim.sideloadInitLua = true`. Without it, Home Man
 
 ### tmux
 
-The colorscheme is loaded with `lib.mkBefore`, so settings in `home/tmux.nix` come after it. Plugins that read `status-right`, such as prefix-highlight, must be loaded there.
+The colorscheme is loaded with `lib.mkBefore`, so settings in `nix/home/tmux.nix` come after it. Plugins that read `status-right`, such as prefix-highlight, must be loaded there.
 
 ## Palette
 
