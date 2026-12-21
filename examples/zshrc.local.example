@@ -1,4 +1,4 @@
-# Copy to ~/.zshrc.local (not tracked by git). Sourced at the end of initContent in home/zsh.nix
+# Copy to ~/.zshrc.local (not tracked by git). Sourced at the end of initContent in nix/home/zsh.nix
 
 # Environment variables
 export GOPRIVATE="github.com/<ORG>"

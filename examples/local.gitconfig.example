@@ -1,4 +1,4 @@
-# Copy to ~/.config/git/local.gitconfig (not tracked by git). Included last in home/git.nix
+# Copy to ~/.config/git/local.gitconfig (not tracked by git). Included last in nix/home/git.nix
 
 [user]
 	name = <NAME>

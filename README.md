@@ -34,17 +34,20 @@ cd ~/dotfiles
 
 ### Customize host configuration
 
-Hosts are defined in `hosts/default.nix`. The attribute name is the configuration name (`.#MacBookAir`, `.#work`):
+Hosts are defined in `nix/hosts/default.nix`. The attribute name is the configuration name (`.#MacBookAir`, `.#work`):
 
 ```nix
-# hosts/work.nix
-rec {
-  username = "takumi.kanada";  # result of: whoami
-  system = "aarch64-darwin";   # "aarch64-darwin" for Apple Silicon, "x86_64-darwin" for Intel
-  homeDir = "/Users/${username}";
-  profile = "work";            # loads profiles/work/darwin.nix and profiles/work/home.nix
+# nix/hosts/default.nix
+{
+  work = rec {
+    username = "takumi.kanada";  # result of: whoami
+    system = "aarch64-darwin";   # "aarch64-darwin" for Apple Silicon, "x86_64-darwin" for Intel
+    homeDir = "/Users/${username}";
+  };
 }
 ```
+
+Host-specific settings go into `nix/hosts/<name>/`: `darwin.nix` for nix-darwin and `home.nix` for home-manager.
 
 ### Machine-local settings (not committed)
 
@@ -56,7 +59,7 @@ Copy the templates in `examples/` and fill them in:
 
 ### Work machine behind TLS inspection
 
-The work profile trusts the Cato Networks root CA (`profiles/work/`) via `security.pki`, which also passes the bundle to
+The work host trusts the Cato Networks root CA (`nix/hosts/work/`) via `security.pki`, which also passes the bundle to
 the Nix daemon through `NIX_SSL_CERT_FILE`. Until the first switch, however, Nix does not know the CA, so bootstrap
 a fresh work machine as follows (connected to Cato).
 
@@ -68,7 +71,7 @@ a fresh work machine as follows (connected to Cato).
    ```
 
 2. Install Xcode Command Line Tools, clone this repository, and check that `whoami` matches `username` in
-   `hosts/work.nix`.
+   `nix/hosts/default.nix`.
 
 3. Install [Homebrew](https://brew.sh) (nix-darwin's homebrew module does not install Homebrew itself).
 
@@ -77,7 +80,7 @@ a fresh work machine as follows (connected to Cato).
 
    ```bash
    sudo mkdir -p /etc/nix
-   sudo sh -c 'cat /etc/ssl/cert.pem ~/dotfiles/profiles/work/CatoNetworksTrustedRootCA.pem > /etc/nix/bootstrap-ca.pem'
+   sudo sh -c 'cat /etc/ssl/cert.pem ~/dotfiles/nix/hosts/work/CatoNetworksTrustedRootCA.pem > /etc/nix/bootstrap-ca.pem'
    curl -sSfL https://artifacts.nixos.org/nix-installer | sh -s -- install --ssl-cert-file /etc/nix/bootstrap-ca.pem
    ```
 

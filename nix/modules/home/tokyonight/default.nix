@@ -27,7 +27,7 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.callPackage ./package.nix {
-        packLock = ../../../config/nvim/nvim-pack-lock.json;
+        packLock = ../../../../config/nvim/nvim-pack-lock.json;
       };
       defaultText = lib.literalMD "folke/tokyonight.nvim pinned by config/nvim/nvim-pack-lock.json";
     };
