@@ -19,6 +19,7 @@
 
   imports = [
     inputs.nix-index-database.homeModules.default
+    ../modules/home/tokyonight
     ./theme.nix
     ./packages.nix
     ./git.nix

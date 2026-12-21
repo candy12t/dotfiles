@@ -45,7 +45,10 @@ nix flake update llm-agents
 - **`profiles/<profile>/`** — `personal` / `work` プロファイル固有の設定。`darwin.nix`（nix-darwin モジュール）と `home.nix`（home-manager モジュール）を置き、`default.nix` が両者を配線する（`home.nix` は `home-manager.users.<username>.imports` に追加）。host の `profile` に応じて flake が import する。リスト型オプション（casks、packages など）は共通設定にマージされる。work プロファイルで信頼させる CA 証明書（Cato Networks）も `profiles/work/` に置く。
 - **`examples/`** — git 管理しないローカル設定（`~/.zshrc.local`、`~/.config/git/local.gitconfig`）のテンプレート。**会社名・org 名・社内用の値などはリポジトリ（public）に書かず、これらのローカルファイルに置く。**
 - **`darwin/`** — nix-darwin モジュール。関心ごとにファイルを分け、`default.nix` が imports する（`users.nix`、`system-defaults.nix`、`nix.nix`、`nh.nix`、`security.nix`、`homebrew.nix`、`home-manager.nix`）。
-- **`home/`** — home-manager モジュール。`packages.nix` がユーザーパッケージ一覧、`theme.nix` が各ツールで共有する tokyonight（`tokyonightSrc`）、`<tool>.nix` が各ツールの設定。
+- **`home/`** — home-manager モジュール。`packages.nix` がユーザーパッケージ一覧、`theme.nix` が配色（tokyonight）の有効化と style の指定、`<tool>.nix` が各ツールの設定。
+- **`modules/home/`** — オプションを定義する自作の home-manager モジュール。`home/` は自分用の設定値だけを書き、オプション定義はこちらに置く。
+  - `tokyonight/` — `tokyonight.{enable,style}` と、ターゲットごとの `tokyonight.<target>.{enable,style}`（bat、delta、eza、fzf、iterm2、neovim、tmux）を提供する。ターゲットは `programs.<x>.enable` が有効なときだけ適用される（iterm2 は home-manager にモジュールがないため、`home/iterm2.nix` が `tokyonight.iterm2.colorsFile` を参照する）。読み取り専用の `tokyonight.palette` / `tokyonight.<target>.palette` で style に応じた色（`blue`、`bg_dark` など）を参照できる。neovim ターゲットは `vim.g.tokyonight_style` を設定し、`config/nvim/lua/plugins/colorscheme.lua` がそれを読む。`package.nix` は `config/nvim/nvim-pack-lock.json` の tokyonight.nvim のコミットを取得するため、Neovim で `:packupdate` した後にリビルドすれば Nix 側の配色も追従する。
+- **`pkgs/`** — `home/packages.nix` でインストールする、nixpkgs にないパッケージ。overlay は使わず、利用側で `pkgs.callPackage` する。
 - **`config/`** — 実際の設定ファイル。`config/nvim/` と `config/efm-langserver/` は home-manager から `mkOutOfStoreSymlink` でシンボリックリンクされるため、**変更がリビルドなしで即反映される**。`config/iterm/` と `config/claude/` は手動管理（シンボリックリンク不使用）。
 
 ### 設定の分担
@@ -61,6 +64,8 @@ nix flake update llm-agents
 | ユーザー情報（username, homeDir, profile） | `hosts/<name>.nix` |
 | ユーザーパッケージ（CLI ツールなど） | `home/packages.nix` |
 | シェル・ツール設定（zsh、tmux など） | `home/<tool>.nix` |
+| 配色（tokyonight の style、ターゲットごとの有効化） | `home/theme.nix` |
+| 配色を適用するツールの追加 | `modules/home/tokyonight/<target>.nix` を作成し `default.nix` の `imports` に追記 |
 | Neovim / efm-langserver の設定 | `config/nvim/`、`config/efm-langserver/` |
 | 新しいツールモジュール追加 | `home/<tool>.nix` を作成し `home/default.nix` の `imports` に追記 |
 

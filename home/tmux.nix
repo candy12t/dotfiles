@@ -1,4 +1,7 @@
-{ pkgs, tokyonightSrc, ... }:
+{ config, pkgs, ... }:
+let
+  palette = config.tokyonight.tmux.palette;
+in
 {
   programs.tmux = {
     enable = true;
@@ -51,8 +54,7 @@
       set -g clock-mode-style 24-with-seconds
 
       # colorscheme
-      source-file ${tokyonightSrc}/extras/tmux/tokyonight_moon.tmux
-      set -g @prefix_highlight_output_prefix "#[fg=#82aaff]#[bg=#1e2030]#[fg=#1e2030]#[bg=#82aaff]"
+      set -g @prefix_highlight_output_prefix "#[fg=${palette.blue}]#[bg=${palette.bg_dark}]#[fg=${palette.bg_dark}]#[bg=${palette.blue}]"
 
       # prefix-highlight (must be loaded after colorscheme sets status-right with #{prefix_highlight})
       run-shell ${pkgs.tmuxPlugins.prefix-highlight}/share/tmux-plugins/prefix-highlight/prefix_highlight.tmux

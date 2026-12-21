@@ -1,4 +1,9 @@
-{ pkgs, tokyonightSrc, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   guid = "nix-default";
 
@@ -124,18 +129,24 @@ let
 
   mergeScript = pkgs.writeText "merge-iterm2-profile.py" ''
     import json, os, plistlib
-    with open(os.environ["colorsPath"], "rb") as f:
-        colors = plistlib.load(f)
+    colors = {}
+    if "colorsPath" in os.environ:
+        with open(os.environ["colorsPath"], "rb") as f:
+            colors = plistlib.load(f)
     with open(os.environ["profilePath"]) as f:
         profile = json.load(f)
     with open(os.environ["out"], "w") as f:
         json.dump({"Profiles": [colors | profile]}, f, indent=2)
   '';
-  dynamicProfile = pkgs.runCommand "iterm2-dynamic-profile.json" {
-    nativeBuildInputs = [ pkgs.python3 ];
-    colorsPath = "${tokyonightSrc}/extras/iterm/tokyonight_moon.itermcolors";
-    profilePath = pkgs.writeText "iterm2-profile.json" (builtins.toJSON profile);
-  } "python3 ${mergeScript}";
+  dynamicProfile = pkgs.runCommand "iterm2-dynamic-profile.json" (
+    {
+      nativeBuildInputs = [ pkgs.python3 ];
+      profilePath = pkgs.writeText "iterm2-profile.json" (builtins.toJSON profile);
+    }
+    // lib.optionalAttrs config.tokyonight.iterm2.enable {
+      colorsPath = config.tokyonight.iterm2.colorsFile;
+    }
+  ) "python3 ${mergeScript}";
 in
 {
   home.file."Library/Application Support/iTerm2/DynamicProfiles/nix.json".source = dynamicProfile;
