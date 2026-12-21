@@ -1,4 +1,11 @@
 { pkgs, tokyonightSrc, ... }:
+let
+  tokyonightFzfOpts = pkgs.runCommand "tokyonight-moon-fzf-opts" { } ''
+    FZF_DEFAULT_OPTS=
+    . ${tokyonightSrc}/extras/fzf/tokyonight_moon.sh
+    printf '%s\n' "$FZF_DEFAULT_OPTS" > $out
+  '';
+in
 {
   home.packages = with pkgs; [
     fd
@@ -15,7 +22,5 @@
     ];
   };
 
-  programs.zsh.initContent = ''
-    source ${tokyonightSrc}/extras/fzf/tokyonight_moon.sh
-  '';
+  home.sessionVariables.FZF_DEFAULT_OPTS_FILE = "${tokyonightFzfOpts}";
 }
