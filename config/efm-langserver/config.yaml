@@ -15,11 +15,13 @@ tools:
     format-command: 'rustfmt --edition 2021'
     format-stdin: true
   clangformat: &clangformat
-    format-command: 'clang-format'
+    format-command: 'clang-format --assume-filename=${INPUT}'
+    format-stdin: true
     root-markers:
       - '.clang-format'
   jq: &jq
     format-command: 'jq .'
+    format-stdin: true
 languages:
   lua:
     - <<: *stylua
