@@ -10,6 +10,11 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
+vim.pack.add({
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+  "https://github.com/RRethy/nvim-treesitter-endwise",
+})
+
 require("nvim-treesitter").setup({})
 require("nvim-treesitter").install({
   "bash",

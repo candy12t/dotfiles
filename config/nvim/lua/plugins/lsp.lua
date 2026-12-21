@@ -1,3 +1,9 @@
+vim.pack.add({
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/glepnir/lspsaga.nvim",
+  "https://github.com/nvim-tree/nvim-web-devicons",
+})
+
 require("lspsaga").setup({
   symbol_in_winbar = {
     enable = false,

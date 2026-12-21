@@ -1,4 +1,7 @@
-require("github-link").setup({})
+vim.pack.add({
+  { src = "https://github.com/smoka7/hop.nvim", version = vim.version.range("2.*") },
+  "https://github.com/windwp/nvim-autopairs",
+})
 
 require("hop").setup({})
 
@@ -20,3 +23,5 @@ vim.keymap.set("n", "f", hint_char1("AFTER_CURSOR", true, 0), keymap_opt)
 vim.keymap.set("n", "F", hint_char1("BEFORE_CURSOR", true, 0), keymap_opt)
 vim.keymap.set("n", "t", hint_char1("AFTER_CURSOR", true, -1), keymap_opt)
 vim.keymap.set("n", "T", hint_char1("BEFORE_CURSOR", true, -1), keymap_opt)
+
+require("nvim-autopairs").setup({})
