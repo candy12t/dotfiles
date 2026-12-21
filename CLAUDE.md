@@ -67,11 +67,14 @@ nix flake update llm-agents
 | 配色（tokyonight の style、ターゲットごとの有効化） | `nix/home/theme.nix` |
 | 配色を適用するツールの追加 | `nix/modules/home/tokyonight/<target>.nix` を作成し `default.nix` の `imports` に追記 |
 | Neovim / efm-langserver の設定 | `config/nvim/`、`config/efm-langserver/` |
+| Tree-sitter のパーサー（言語）の追加 | `nix/home/nvim.nix` の `nvim-treesitter.withPlugins` |
 | 新しいツールモジュール追加 | `nix/home/<tool>.nix` を作成し `nix/home/default.nix` の `imports` に追記 |
 
 ### Neovim 設定の扱い
 
-`nix/home/nvim.nix` は Neovim 本体と LSP/formatter をインストールするだけで、実際の設定は `config/nvim/` をシンボリックリンクしている。そのため `config/nvim/` 内の変更は `darwin-rebuild switch` 不要で即時反映される。
+`nix/home/nvim.nix` は Neovim 本体、LSP/formatter、nvim-treesitter をインストールするだけで、実際の設定は `config/nvim/` をシンボリックリンクしている。そのため `config/nvim/` 内の変更は `darwin-rebuild switch` 不要で即時反映される。
+
+プラグインは基本的に vim.pack（`config/nvim/nvim-pack-lock.json`）で管理するが、nvim-treesitter だけはパーサーとクエリのバージョンを揃えるため nixpkgs の `vimPlugins.nvim-treesitter.withPlugins` で管理する。バージョンは nixpkgs（`flake.lock`）で決まり、`:packupdate` ではなく `nix flake update nixpkgs` とリビルドで更新する。パーサーの追加・削除もリビルドが必要。
 
 ### Lua フォーマッター
 
