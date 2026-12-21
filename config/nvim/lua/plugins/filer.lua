@@ -10,9 +10,6 @@ return {
     { "<C-e>", ":Neotree toggle<CR>", mode = "n", noremap = true, silent = true, desc = "Neotree" },
   },
   opts = {
-    sources = {
-      "filesystem",
-    },
     use_default_mappings = false,
     window = {
       mappings = {
