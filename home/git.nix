@@ -1,4 +1,4 @@
-{ config, tokyonightSrc, ... }:
+{ config, ... }:
 {
   programs.delta = {
     enable = true;
@@ -51,9 +51,6 @@
       };
     };
     includes = [
-      {
-        path = "${tokyonightSrc}/extras/delta/tokyonight_moon.gitconfig";
-      }
       {
         path = "~/.config/git/local.gitconfig";
       }
