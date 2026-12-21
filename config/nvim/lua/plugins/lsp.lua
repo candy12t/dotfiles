@@ -2,7 +2,7 @@ local servers = { "efm", "gopls", "lua_ls", "nil_ls", "rust_analyzer" }
 
 local opt = {
   capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities()),
-  on_attach = function(client, bufnr)
+  on_attach = function(_, bufnr)
     local format_group = vim.api.nvim_create_augroup("LspFormat", { clear = false })
     vim.api.nvim_clear_autocmds({
       buffer = bufnr,
@@ -15,14 +15,6 @@ local opt = {
         vim.lsp.buf.format({ async = false, timeout_ms = 1000 })
       end,
     })
-
-    if client:supports_method("textDocument/codeLens") then
-      vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled())
-    end
-
-    if client:supports_method("textDocument/inlayHint") then
-      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-    end
   end,
 }
 
