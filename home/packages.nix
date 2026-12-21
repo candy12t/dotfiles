@@ -18,7 +18,6 @@
     mysql84
     nb
     openssl
-    rtk
     unzip
     w3m
 

@@ -1,5 +1,9 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
+  home.packages = with pkgs; [
+    rtk
+  ];
+
   programs.git.settings = {
     user = {
       name = "Takumi Kanada";
