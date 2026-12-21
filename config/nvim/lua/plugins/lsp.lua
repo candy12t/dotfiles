@@ -8,7 +8,7 @@ local opt = {
       buffer = bufnr,
       group = format_group,
     })
-    vim.api.nvim_create_autocmd("BufWritePost", {
+    vim.api.nvim_create_autocmd("BufWritePre", {
       buffer = bufnr,
       group = format_group,
       callback = function()
