@@ -24,6 +24,10 @@ return {
         lualine_y = { "progress" },
         lualine_z = { "location" },
       },
+      tabline = {
+        lualine_a = { "buffers" },
+        lualine_z = { "tabs" },
+      },
       winbar = {
         lualine_c = {
           { "filename", path = 3, shorting_target = 0, separator = "›" },
@@ -44,14 +48,6 @@ return {
       },
       extensions = { "fzf", "lazy", "mason", "neo-tree" },
     },
-  },
-  {
-    "akinsho/bufferline.nvim",
-    version = "v4.*",
-    dependencies = {
-      "nvim-tree/nvim-web-devicons",
-    },
-    opts = {},
   },
   {
     "lukas-reineke/indent-blankline.nvim",
