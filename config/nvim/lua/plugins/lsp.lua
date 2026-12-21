@@ -11,11 +11,10 @@ require("lspsaga").setup({
   },
 })
 
-local keymap_opts = { noremap = true, silent = true }
-vim.keymap.set("n", "gd", ":Lspsaga goto_definition<CR>", keymap_opts)
-vim.keymap.set("n", "grn", ":Lspsaga rename<CR>", keymap_opts)
-vim.keymap.set("n", "gra", ":Lspsaga code_action<CR>", keymap_opts)
-vim.keymap.set("n", "grr", ":Lspsaga finder<CR>", keymap_opts)
-vim.keymap.set("n", "grt", ":Lspsaga goto_type_definition<CR>", keymap_opts)
-vim.keymap.set("n", "gO", ":Lspsaga outline<CR>", keymap_opts)
-vim.keymap.set("n", "K", ":Lspsaga hover_doc<CR>", keymap_opts)
+vim.keymap.set("n", "gd", "<Cmd>Lspsaga goto_definition<CR>", { desc = "Lspsaga goto definition" })
+vim.keymap.set("n", "grn", "<Cmd>Lspsaga rename<CR>", { desc = "Lspsaga rename" })
+vim.keymap.set("n", "gra", "<Cmd>Lspsaga code_action<CR>", { desc = "Lspsaga code action" })
+vim.keymap.set("n", "grr", "<Cmd>Lspsaga finder<CR>", { desc = "Lspsaga finder" })
+vim.keymap.set("n", "grt", "<Cmd>Lspsaga goto_type_definition<CR>", { desc = "Lspsaga goto type definition" })
+vim.keymap.set("n", "gO", "<Cmd>Lspsaga outline<CR>", { desc = "Lspsaga outline" })
+vim.keymap.set("n", "K", "<Cmd>Lspsaga hover_doc<CR>", { desc = "Lspsaga hover doc" })

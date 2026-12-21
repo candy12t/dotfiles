@@ -5,7 +5,7 @@ vim.pack.add({
   "https://github.com/MunifTanjim/nui.nvim",
 })
 
-vim.keymap.set("n", "<C-e>", ":Neotree toggle<CR>", { noremap = true, silent = true, desc = "Neotree" })
+vim.keymap.set("n", "<C-e>", "<Cmd>Neotree toggle<CR>", { desc = "Neotree" })
 
 require("neo-tree").setup({
   use_default_mappings = false,

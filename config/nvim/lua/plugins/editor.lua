@@ -18,10 +18,9 @@ local hint_char1 = function(direction, current_line_only, hint_offset)
   end
 end
 
-local keymap_opt = { remap = true }
-vim.keymap.set("n", "f", hint_char1("AFTER_CURSOR", true, 0), keymap_opt)
-vim.keymap.set("n", "F", hint_char1("BEFORE_CURSOR", true, 0), keymap_opt)
-vim.keymap.set("n", "t", hint_char1("AFTER_CURSOR", true, -1), keymap_opt)
-vim.keymap.set("n", "T", hint_char1("BEFORE_CURSOR", true, -1), keymap_opt)
+vim.keymap.set("n", "f", hint_char1("AFTER_CURSOR", true, 0), { desc = "Hop to char forward" })
+vim.keymap.set("n", "F", hint_char1("BEFORE_CURSOR", true, 0), { desc = "Hop to char backward" })
+vim.keymap.set("n", "t", hint_char1("AFTER_CURSOR", true, -1), { desc = "Hop till char forward" })
+vim.keymap.set("n", "T", hint_char1("BEFORE_CURSOR", true, -1), { desc = "Hop till char backward" })
 
 require("nvim-autopairs").setup({})
