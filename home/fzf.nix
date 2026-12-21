@@ -1,4 +1,9 @@
-{ pkgs, tokyonightSrc, ... }:
+{
+  config,
+  pkgs,
+  tokyonightSrc,
+  ...
+}:
 let
   tokyonightFzfOpts = pkgs.runCommand "tokyonight-moon-fzf-opts" { } ''
     FZF_DEFAULT_OPTS=
@@ -22,5 +27,7 @@ in
     ];
   };
 
-  home.sessionVariables.FZF_DEFAULT_OPTS_FILE = "${tokyonightFzfOpts}";
+  xdg.configFile."fzf/tokyonight_moon".source = tokyonightFzfOpts;
+
+  home.sessionVariables.FZF_DEFAULT_OPTS_FILE = "${config.xdg.configHome}/fzf/tokyonight_moon";
 }
