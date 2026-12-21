@@ -12,8 +12,10 @@
     # herdr
     htop
     jq
+    leaf-markdown-viewer
     lima
     lua
+    mo-viewer
     mycli
     mysql84
     nb
@@ -26,7 +28,6 @@
     inputs.kanade.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # nixpkgs 未提供のパッケージ（ローカル derivation）
-    (pkgs.callPackage ../pkgs/mo.nix { })
     (pkgs.callPackage ../pkgs/xidgen { })
 
     # font
