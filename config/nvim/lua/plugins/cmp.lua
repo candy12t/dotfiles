@@ -1,3 +1,13 @@
+vim.pack.add({
+  "https://github.com/hrsh7th/nvim-cmp",
+  "https://github.com/hrsh7th/cmp-buffer",
+  "https://github.com/hrsh7th/cmp-cmdline",
+  "https://github.com/hrsh7th/cmp-nvim-lsp",
+  "https://github.com/hrsh7th/cmp-nvim-lsp-signature-help",
+  "https://github.com/hrsh7th/cmp-path",
+  "https://github.com/onsails/lspkind.nvim",
+})
+
 local cmp = require("cmp")
 
 cmp.setup({
@@ -50,5 +60,3 @@ cmp.setup.cmdline(":", {
 vim.lsp.config("*", {
   capabilities = require("cmp_nvim_lsp").default_capabilities(),
 })
-
-require("nvim-autopairs").setup({})

@@ -1,3 +1,11 @@
+vim.pack.add({
+  "https://github.com/nvim-lualine/lualine.nvim",
+  "https://github.com/nvim-tree/nvim-web-devicons",
+  { src = "https://github.com/lukas-reineke/indent-blankline.nvim", version = vim.version.range("3.*") },
+  "https://github.com/kevinhwang91/nvim-ufo",
+  "https://github.com/kevinhwang91/promise-async",
+})
+
 require("lualine").setup({
   options = {
     theme = "tokyonight",
@@ -42,11 +50,6 @@ require("ibl").setup({
   scope = {
     enabled = false,
   },
-})
-
-require("gitsigns").setup({
-  numhl = true,
-  current_line_blame = true,
 })
 
 require("ufo").setup({

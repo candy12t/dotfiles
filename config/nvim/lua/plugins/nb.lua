@@ -1,3 +1,8 @@
+vim.pack.add({
+  "https://github.com/candy12t/nb.nvim",
+  "https://github.com/ibhagwan/fzf-lua",
+})
+
 require("nb").setup({
   picker = "fzf-lua",
 })
