@@ -1,32 +1,3 @@
-local servers = { "efm", "gopls", "lua_ls", "nil_ls", "rust_analyzer" }
-
-local opt = {
-  capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities()),
-  on_attach = function(_, bufnr)
-    local format_group = vim.api.nvim_create_augroup("LspFormat", { clear = false })
-    vim.api.nvim_clear_autocmds({
-      buffer = bufnr,
-      group = format_group,
-    })
-    vim.api.nvim_create_autocmd("BufWritePre", {
-      buffer = bufnr,
-      group = format_group,
-      callback = function()
-        vim.lsp.buf.format({ async = false, timeout_ms = 1000 })
-      end,
-    })
-  end,
-}
-
-vim.diagnostic.config({
-  virtual_text = true,
-})
-
-for _, server in ipairs(servers) do
-  vim.lsp.config(server, opt)
-  vim.lsp.enable(server)
-end
-
 require("lspsaga").setup({
   symbol_in_winbar = {
     enable = false,
