@@ -70,7 +70,7 @@ nix flake update llm-agents
 
 ### Lua フォーマッター
 
-`stylua.toml` がリポジトリルートにある。Neovim の Lua 設定を編集する際は stylua の設定に従うこと。
+`config/nvim/stylua.toml` がある。Neovim の Lua 設定を編集する際は stylua の設定に従うこと。
 
 ### Nix メンテナンス
 
