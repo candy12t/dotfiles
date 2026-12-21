@@ -35,7 +35,7 @@ require("lualine").setup({
       { "filename", path = 3, shorting_target = 0 },
     },
   },
-  extensions = { "fzf", "mason", "neo-tree" },
+  extensions = { "fzf", "neo-tree" },
 })
 
 require("ibl").setup({
