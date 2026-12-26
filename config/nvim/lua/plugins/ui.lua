@@ -20,15 +20,19 @@ require("lualine").setup({
     lualine_x = {
       "lsp_status",
       "encoding",
-      { "fileformat", icons_enabled = false },
+      { "fileformat", symbols = { unix = "LF", dos = "CRLF", mac = "CR" } },
       "filetype",
     },
     lualine_y = { "progress" },
     lualine_z = { "location" },
   },
   tabline = {
-    lualine_a = { "buffers" },
-    lualine_z = { "tabs" },
+    lualine_a = {
+      { "buffers", section_separators = { left = "", right = "" }, component_separators = { left = "", right = "" } },
+    },
+    lualine_z = {
+      { "tabs", section_separators = { left = "", right = "" }, component_separators = { left = "", right = "" } },
+    },
   },
   winbar = {
     lualine_c = {
